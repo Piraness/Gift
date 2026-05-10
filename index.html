@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>祝最好的妈妈母亲节快乐 💐</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --pink: #FF7B9C;
+    --coral: #FF8C69;
+    --yellow: #FFD93D;
+    --mint: #7EC8A4;
+    --lavender: #C3A6D8;
+    --brown: #5D4E37;
+    --card: #FFFEF9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle, #f0e0d0 1px, transparent 1px);
+    background-size: 24px 24px;
+    font-family: 'ZCOOL XiaoWei', 'STKaiti', 'KaiTi', serif;
+    color: var(--brown);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  /* ===== COVER OVERLAY ===== */
+  .cover-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle, #f0e0d0 1px, transparent 1px);
+    background-size: 24px 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  .cover-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cover-hint {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.3rem;
+    color: var(--pink);
+    margin-top: 24px;
+    animation: bounceHint 1.5s ease-in-out infinite;
+    letter-spacing: 3px;
+  }
+  @keyframes bounceHint {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .cover-sparkles {
+    position: absolute;
+    pointer-events: none;
+    font-size: 22px;
+    opacity: 0.6;
+    animation: floatAround 7s ease-in-out infinite;
+  }
+
+  /* ===== GIFT BOX (CSS art) ===== */
+  .gift-box-wrapper {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .gift-box-wrapper:hover { transform: scale(1.05); }
+  .gift-box-wrapper:active { transform: scale(0.96); }
+  .gift-box-wrapper.opened { pointer-events: none; }
+
+  .gift-box {
+    position: relative;
+    width: 140px;
+    height: 120px;
+  }
+
+  /* Box body */
+  .box-body {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(180deg, #FFB3C6 0%, #FF8C9E 100%);
+    border-radius: 6px 6px 12px 12px;
+    border: 2.5px solid #E8788A;
+    box-shadow: 3px 4px 0 rgba(0,0,0,0.06);
+  }
+  .box-body::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 80px;
+    background: linear-gradient(180deg, #FFD4E0, #FFB3C6);
+    border-left: 2px solid #E8788A;
+    border-right: 2px solid #E8788A;
+    border-radius: 2px;
+  }
+
+  /* Box lid */
+  .box-lid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 140px;
+    height: 40px;
+    background: linear-gradient(180deg, #FF9AB5 0%, #FFB3C6 100%);
+    border-radius: 8px 8px 4px 4px;
+    border: 2.5px solid #E8788A;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.05);
+    transform-origin: left bottom;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+  }
+  .gift-box-wrapper.opened .box-lid {
+    transform: rotate(-35deg) translateY(-10px);
+  }
+
+  /* Ribbon bow on lid */
+  .ribbon-bow {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bow-center {
+    width: 18px; height: 18px;
+    background: #FF6B8A;
+    border-radius: 50%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    border: 2px solid #E05575;
+  }
+  .bow-left, .bow-right {
+    position: absolute;
+    top: 4px;
+    width: 24px; height: 14px;
+    background: #FF8C9E;
+    border-radius: 50%;
+    border: 2px solid #E05575;
+  }
+  .bow-left { left: -16px; transform: rotate(-20deg); border-radius: 50% 50% 30% 50%; }
+  .bow-right { right: -16px; transform: rotate(20deg); border-radius: 50% 50% 50% 30%; }
+  .bow-tail-left, .bow-tail-right {
+    position: absolute;
+    top: 10px;
+    width: 3px; height: 18px;
+    background: #E8788A;
+    border-radius: 1px;
+  }
+  .bow-tail-left { left: -6px; transform: rotate(25deg); }
+  .bow-tail-right { right: -6px; transform: rotate(-25deg); }
+
+  /* Lid ribbon */
+  .lid-ribbon-h, .lid-ribbon-v {
+    position: absolute;
+    background: #FFD93D;
+    border: 1.5px solid #E8C820;
+  }
+  .lid-ribbon-h {
+    top: 12px; left: 0; right: 0; height: 10px;
+  }
+  .lid-ribbon-v {
+    top: 0; bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+  }
+
+  /* ===== Floating decorations ===== */
+  .floating-emoji {
+    position: fixed;
+    pointer-events: none;
+    font-size: 28px;
+    animation: floatAround 8s ease-in-out infinite;
+    opacity: 0.7;
+    z-index: 0;
+  }
+  .floating-emoji:nth-child(1) { top: 8%; left: 5%; animation-delay: 0s; font-size: 32px; }
+  .floating-emoji:nth-child(2) { top: 15%; right: 8%; animation-delay: -2s; font-size: 24px; }
+  .floating-emoji:nth-child(3) { top: 55%; left: 3%; animation-delay: -4s; font-size: 26px; }
+  .floating-emoji:nth-child(4) { top: 70%; right: 5%; animation-delay: -6s; font-size: 30px; }
+  .floating-emoji:nth-child(5) { top: 40%; left: 88%; animation-delay: -3s; font-size: 22px; }
+  .floating-emoji:nth-child(6) { top: 85%; left: 10%; animation-delay: -5s; font-size: 20px; }
+  .floating-emoji:nth-child(7) { top: 30%; left: 92%; animation-delay: -1s; font-size: 28px; }
+
+  @keyframes floatAround {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-15px) rotate(5deg) scale(1.1); }
+    50% { transform: translateY(-5px) rotate(-3deg) scale(0.95); }
+    75% { transform: translateY(-20px) rotate(4deg) scale(1.05); }
+  }
+
+  /* ===== Main container ===== */
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 50px 10px 30px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--brown);
+    padding: 6px 18px;
+    border-radius: 30px 8px 30px 8px;
+    font-family: 'ZCOOL KuaiLe', 'ZCOOL XiaoWei', cursive;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    transform: rotate(-2deg);
+    animation: wiggle 3s ease-in-out infinite;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.08);
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  .hero-title {
+    font-family: 'ZCOOL KuaiLe', 'ZCOOL XiaoWei', cursive;
+    font-size: clamp(1.8rem, 6.5vw, 2.8rem);
+    color: var(--pink);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .hero-title .char {
+    display: inline-block;
+    animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+  }
+  .hero-title .char:nth-child(1) { animation-delay: 0.10s; }
+  .hero-title .char:nth-child(2) { animation-delay: 0.14s; }
+  .hero-title .char:nth-child(3) { animation-delay: 0.18s; }
+  .hero-title .char:nth-child(4) { animation-delay: 0.22s; }
+  .hero-title .char:nth-child(5) { animation-delay: 0.26s; }
+  .hero-title .char:nth-child(6) { animation-delay: 0.30s; }
+  .hero-title .char:nth-child(7) { animation-delay: 0.34s; }
+  .hero-title .char:nth-child(8) { animation-delay: 0.38s; }
+  .hero-title .char:nth-child(9) { animation-delay: 0.42s; }
+  .hero-title .char:nth-child(10) { animation-delay: 0.46s; }
+  .hero-title .char:nth-child(11) { animation-delay: 0.50s; }
+
+  @keyframes popIn {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--coral);
+    margin-top: 12px;
+    letter-spacing: 3px;
+  }
+  .hero-author {
+    font-size: 0.95rem;
+    color: #b8907a;
+    margin-top: 4px;
+    letter-spacing: 2px;
+  }
+
+  /* Hand-drawn underline squiggle */
+  .squiggle {
+    display: block;
+    margin: 8px auto 0;
+    width: 220px;
+    height: 12px;
+  }
+  .squiggle path {
+    fill: none;
+    stroke: var(--coral);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: drawSquiggle 1.5s 0.6s ease forwards;
+  }
+  @keyframes drawSquiggle {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* ===== CRAYON SUN ===== */
+  .crayon-sun {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 0.85;
+    box-shadow: 0 0 20px rgba(255,217,61,0.4);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .crayon-sun::after {
+    content: '';
+    position: absolute;
+    top: -8px; left: -8px; right: -8px; bottom: -8px;
+    border: 2.5px dashed var(--coral);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: spinSlow 20s linear infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  @keyframes spinSlow {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ===== MESSAGE CARD ===== */
+  .message-section {
+    padding: 10px 0 30px;
+  }
+
+  .message-card {
+    background: var(--card);
+    border-radius: 30px 8px 30px 8px;
+    padding: 32px 24px;
+    position: relative;
+    box-shadow:
+      4px 4px 0 rgba(255,123,156,0.15),
+      -2px -2px 0 rgba(126,200,164,0.1);
+    border: 2.5px dashed #f0d5dc;
+  }
+
+  .message-card::before {
+    content: '❤️';
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    font-size: 24px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .message-card::after {
+    content: '💌';
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    font-size: 24px;
+    animation: bounce 2s 0.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .message-text {
+    font-family: 'ZCOOL KuaiLe', 'ZCOOL XiaoWei', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'STHeiti', sans-serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    text-align: left;
+    color: #6B5B4F;
+    text-indent: 2em;
+  }
+  .message-text .highlight {
+    color: var(--pink);
+    font-size: 1.15em;
+  }
+  .hand-drawn-smile {
+    display: inline-block;
+    position: relative;
+    width: 28px; height: 28px;
+    vertical-align: middle;
+    margin: 0 4px;
+  }
+  .hand-drawn-smile .face {
+    width: 28px; height: 28px;
+    border: 3px solid var(--brown);
+    border-radius: 50%;
+    position: relative;
+  }
+  .hand-drawn-smile .eye {
+    position: absolute;
+    width: 4px; height: 5px;
+    background: var(--brown);
+    border-radius: 50%;
+    top: 8px;
+  }
+  .hand-drawn-smile .eye.left { left: 7px; }
+  .hand-drawn-smile .eye.right { right: 7px; }
+  .hand-drawn-smile .mouth {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px; height: 6px;
+    border: 2.5px solid var(--brown);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+  }
+
+  /* ===== FLOWER GARDEN ===== */
+  .garden-section {
+    padding: 10px 0 30px;
+    text-align: center;
+  }
+
+  .garden-title {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.2rem;
+    color: var(--mint);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .garden-subtitle {
+    font-size: 0.85rem;
+    color: #c0b0a0;
+    margin-bottom: 20px;
+  }
+
+  .garden {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    min-height: 220px;
+    padding: 10px;
+  }
+
+  /* Flower reveal characters */
+  .flower-reveal-chars {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    min-height: 42px;
+  }
+  .reveal-char {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.8rem;
+    color: var(--pink);
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: 42px;
+    text-align: center;
+  }
+  .reveal-char.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Single flower */
+  .flower-pot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: sway 4s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    position: relative;
+  }
+  .flower-pot:nth-child(2) { animation-delay: -1s; }
+  .flower-pot:nth-child(3) { animation-delay: -2s; }
+  .flower-pot:nth-child(4) { animation-delay: -3s; }
+  .flower-pot:nth-child(5) { animation-delay: -0.5s; }
+  .flower-pot:hover { transform: scale(1.08); }
+  .flower-pot:active { transform: scale(0.95); }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+  }
+
+  .bloom {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    transition: transform 0.3s ease;
+  }
+  .flower-pot.clicked .bloom {
+    animation: bloomPulse 0.6s ease;
+  }
+  @keyframes bloomPulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  .flower-pot.clicked::after {
+    content: '✓';
+    position: absolute;
+    top: -8px;
+    right: -4px;
+    font-size: 14px;
+    color: var(--mint);
+    animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  /* Petal layers using box-shadow */
+  .bloom-center {
+    position: absolute;
+    width: 14px; height: 14px;
+    background: #FFD93D;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    box-shadow: 0 0 6px rgba(255,217,61,0.6);
+  }
+
+  .petals {
+    position: absolute;
+    width: 18px; height: 18px;
+    background: var(--flower-color, #FF7B9C);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Pink carnation */
+  .garden .flower-pot:nth-child(1) .petals {
+    box-shadow:
+      16px -8px 0 -2px #FF7B9C, -16px -8px 0 -2px #FF7B9C,
+      18px 6px 0 -2px #FF8C69, -18px 6px 0 -2px #FF8C69,
+      6px -18px 0 -2px #FF8C69, -6px -18px 0 -2px #FF8C69,
+      0 20px 0 -2px #FFB3C6, 0 -20px 0 -2px #FFB3C6,
+      22px 0 0 -3px #FFB3C6, -22px 0 0 -3px #FFB3C6,
+      14px 14px 0 -3px #FFB3C6, -14px 14px 0 -3px #FFB3C6,
+      14px -14px 0 -3px #FFB3C6, -14px -14px 0 -3px #FFB3C6,
+      28px -4px 0 -5px #FFD4E0, -28px -4px 0 -5px #FFD4E0,
+      26px 12px 0 -5px #FFD4E0, -26px 12px 0 -5px #FFD4E0,
+      0 26px 0 -5px #FFD4E0, 0 -26px 0 -5px #FFD4E0;
+  }
+
+  /* Red carnation */
+  .garden .flower-pot:nth-child(2) .petals {
+    box-shadow:
+      16px -8px 0 -2px #E85D75, -16px -8px 0 -2px #E85D75,
+      18px 6px 0 -2px #F0627B, -18px 6px 0 -2px #F0627B,
+      6px -18px 0 -2px #F0627B, -6px -18px 0 -2px #F0627B,
+      0 20px 0 -2px #F08A9B, 0 -20px 0 -2px #F08A9B,
+      22px 0 0 -3px #F08A9B, -22px 0 0 -3px #F08A9B,
+      14px 14px 0 -3px #F08A9B, -14px 14px 0 -3px #F08A9B,
+      14px -14px 0 -3px #F08A9B, -14px -14px 0 -3px #F08A9B,
+      28px -4px 0 -5px #F5C0CA, -28px -4px 0 -5px #F5C0CA,
+      26px 12px 0 -5px #F5C0CA, -26px 12px 0 -5px #F5C0CA,
+      0 26px 0 -5px #F5C0CA, 0 -26px 0 -5px #F5C0CA;
+  }
+
+  /* Coral flower */
+  .garden .flower-pot:nth-child(3) .petals {
+    box-shadow:
+      16px -8px 0 -2px #FF8C69, -16px -8px 0 -2px #FF8C69,
+      18px 6px 0 -2px #FFA07A, -18px 6px 0 -2px #FFA07A,
+      6px -18px 0 -2px #FFA07A, -6px -18px 0 -2px #FFA07A,
+      0 20px 0 -2px #FFBCA0, 0 -20px 0 -2px #FFBCA0,
+      22px 0 0 -3px #FFBCA0, -22px 0 0 -3px #FFBCA0,
+      14px 14px 0 -3px #FFBCA0, -14px 14px 0 -3px #FFBCA0,
+      14px -14px 0 -3px #FFBCA0, -14px -14px 0 -3px #FFBCA0,
+      28px -4px 0 -5px #FFD8C8, -28px -4px 0 -5px #FFD8C8,
+      26px 12px 0 -5px #FFD8C8, -26px 12px 0 -5px #FFD8C8,
+      0 26px 0 -5px #FFD8C8, 0 -26px 0 -5px #FFD8C8;
+  }
+
+  /* Lavender flower */
+  .garden .flower-pot:nth-child(4) .petals {
+    box-shadow:
+      14px -8px 0 -2px #C3A6D8, -14px -8px 0 -2px #C3A6D8,
+      16px 6px 0 -2px #D4BBE8, -16px 6px 0 -2px #D4BBE8,
+      6px -16px 0 -2px #D4BBE8, -6px -16px 0 -2px #D4BBE8,
+      0 18px 0 -2px #E0D0F0, 0 -18px 0 -2px #E0D0F0,
+      20px 0 0 -3px #E0D0F0, -20px 0 0 -3px #E0D0F0,
+      12px 12px 0 -3px #E0D0F0, -12px 12px 0 -3px #E0D0F0,
+      12px -12px 0 -3px #E0D0F0, -12px -12px 0 -3px #E0D0F0,
+      26px -4px 0 -5px #F0E8F8, -26px -4px 0 -5px #F0E8F8,
+      24px 10px 0 -5px #F0E8F8, -24px 10px 0 -5px #F0E8F8,
+      0 24px 0 -5px #F0E8F8, 0 -24px 0 -5px #F0E8F8;
+  }
+
+  /* Mint flower */
+  .garden .flower-pot:nth-child(5) .petals {
+    box-shadow:
+      14px -8px 0 -2px #7EC8A4, -14px -8px 0 -2px #7EC8A4,
+      16px 6px 0 -2px #8FD4B5, -16px 6px 0 -2px #8FD4B5,
+      6px -16px 0 -2px #8FD4B5, -6px -16px 0 -2px #8FD4B5,
+      0 18px 0 -2px #A8E0C8, 0 -18px 0 -2px #A8E0C8,
+      20px 0 0 -3px #A8E0C8, -20px 0 0 -3px #A8E0C8,
+      12px 12px 0 -3px #A8E0C8, -12px 12px 0 -3px #A8E0C8,
+      12px -12px 0 -3px #A8E0C8, -12px -12px 0 -3px #A8E0C8;
+  }
+
+  .stem {
+    width: 4px;
+    height: 50px;
+    background: linear-gradient(to bottom, #7EC8A4, #5DAF83);
+    border-radius: 2px;
+    margin-top: -2px;
+    position: relative;
+  }
+
+  .leaf {
+    position: absolute;
+    width: 18px;
+    height: 10px;
+    background: #7EC8A4;
+    border-radius: 0 50% 0 50%;
+    transform: rotate(-30deg);
+  }
+  .leaf.left { left: -14px; top: 15px; transform: rotate(30deg) scaleX(-1); }
+  .leaf.right { right: -14px; top: 25px; transform: rotate(-30deg); }
+
+  .pot {
+    width: 28px;
+    height: 22px;
+    background: linear-gradient(135deg, #E8C9A0, #D4A574);
+    border-radius: 3px 3px 8px 8px;
+    border: 2px solid #C4956A;
+    border-top: 3px solid #C4956A;
+  }
+
+  /* ===== BLESSING CARD ===== */
+  .blessing-section {
+    padding: 20px 0 30px;
+    text-align: center;
+  }
+
+  .blessing-hint {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    color: var(--lavender);
+    font-size: 1rem;
+    margin-bottom: 16px;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+
+  .card-flip-container {
+    perspective: 800px;
+    width: 260px;
+    height: 180px;
+    margin: 0 auto;
+    cursor: pointer;
+  }
+
+  .card-flipper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .card-flipper.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px 6px 20px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: 2.5px dashed #f0d5dc;
+  }
+
+  .card-front {
+    background: linear-gradient(135deg, #FFF5F7, #FFF0F3);
+    box-shadow: 3px 3px 0 rgba(255,123,156,0.12);
+  }
+  .card-front .card-emoji {
+    font-size: 38px;
+    margin-bottom: 8px;
+  }
+  .card-front .card-label {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    color: var(--pink);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  .card-back {
+    background: linear-gradient(135deg, #FFF9F5, #FFF5F0);
+    box-shadow: 3px 3px 0 rgba(255,140,105,0.12);
+    transform: rotateY(180deg);
+  }
+  .card-back .blessing-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #6B5B4F;
+    text-align: center;
+  }
+
+  /* ===== CLICK HINT ===== */
+  .click-hint {
+    text-align: center;
+    color: #d0c0b0;
+    font-size: 0.9rem;
+    padding: 20px 0;
+    letter-spacing: 2px;
+    font-family: 'ZCOOL KuaiLe', cursive;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 30px 0 20px;
+    position: relative;
+  }
+  .footer .love-line {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.3rem;
+    color: var(--pink);
+    letter-spacing: 2px;
+  }
+  .footer .love-line .heart-beat {
+    display: inline-block;
+    animation: heartBeat 1.2s ease-in-out infinite;
+    font-size: 1.5em;
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+  }
+
+  .footer .date {
+    color: #c0b0a0;
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+  .footer .parents-wish {
+    color: #c0a090;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* Doodle divider */
+  .doodle-divider {
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 8px;
+    padding: 10px 0;
+    opacity: 0.6;
+  }
+
+  /* ===== PARTICLE EFFECTS ===== */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    font-size: 24px;
+    animation: particleFly 1.5s ease-out forwards;
+  }
+  @keyframes particleFly {
+    0% {
+      transform: translate(0, 0) scale(0) rotate(0deg);
+      opacity: 1;
+    }
+    30% {
+      transform: translate(var(--dx30), var(--dy30)) scale(1.2) rotate(var(--rot));
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(var(--rot-end));
+      opacity: 0;
+    }
+  }
+
+  /* Burst particle (for cover reveal) */
+  .particle-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 28px;
+    animation: burstFly 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  @keyframes burstFly {
+    0% {
+      transform: translate(0, 0) scale(0) rotate(0deg);
+      opacity: 1;
+    }
+    20% {
+      transform: translate(var(--bx20), var(--by20)) scale(1.4) rotate(var(--br20));
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--bx), var(--by)) scale(0.2) rotate(var(--br));
+      opacity: 0;
+    }
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,123,156,0.92);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 30px 8px 30px 8px;
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    z-index: 200;
+    pointer-events: none;
+    animation: toastIn 2s ease forwards;
+  }
+  @keyframes toastIn {
+    0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 400px) {
+    .garden { gap: 14px; }
+    .flower-pot { transform: scale(0.8); }
+    .flower-pot:hover { transform: scale(0.85); }
+    .crayon-sun { right: 5px; top: 5px; width: 38px; height: 38px; }
+    .message-card { padding: 24px 16px; }
+    .message-text { font-size: 0.9rem; line-height: 1.8; }
+    .card-flip-container { width: 230px; height: 160px; }
+    .gift-box { transform: scale(0.85); }
+    .cover-hint { font-size: 1.1rem; }
+  }
+
+  @media (min-width: 768px) {
+    .container { padding: 30px 24px 50px; }
+    .hero { padding: 70px 10px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== COVER OVERLAY ====== -->
+<div class="cover-overlay" id="coverOverlay">
+  <span class="cover-sparkles" style="top:15%;left:12%;animation-delay:0s;">✨</span>
+  <span class="cover-sparkles" style="top:20%;right:15%;animation-delay:-2s;">🌸</span>
+  <span class="cover-sparkles" style="top:60%;left:10%;animation-delay:-4s;">💕</span>
+  <span class="cover-sparkles" style="top:65%;right:12%;animation-delay:-1s;">🌷</span>
+  <span class="cover-sparkles" style="top:80%;left:20%;animation-delay:-3s;">🎀</span>
+  <span class="cover-sparkles" style="top:10%;left:50%;animation-delay:-5s;">💖</span>
+
+  <div class="gift-box-wrapper" id="giftBox" onclick="openGift()">
+    <div class="gift-box">
+      <div class="box-lid">
+        <div class="lid-ribbon-h"></div>
+        <div class="lid-ribbon-v"></div>
+      </div>
+      <div class="ribbon-bow">
+        <div class="bow-left"></div>
+        <div class="bow-right"></div>
+        <div class="bow-center"></div>
+        <div class="bow-tail-left"></div>
+        <div class="bow-tail-right"></div>
+      </div>
+      <div class="box-body"></div>
+    </div>
+  </div>
+
+  <p class="cover-hint">🎁 点我拆开礼物 🎁</p>
+</div>
+
+<!-- Floating decorations (main page) -->
+<div class="floating-emoji">🌸</div>
+<div class="floating-emoji">💕</div>
+<div class="floating-emoji">🌷</div>
+<div class="floating-emoji">✨</div>
+<div class="floating-emoji">🌼</div>
+<div class="floating-emoji">💖</div>
+<div class="floating-emoji">🎀</div>
+
+<div class="container">
+
+  <!-- ====== HERO ====== -->
+  <section class="hero">
+    <div class="crayon-sun"></div>
+    <div class="hero-badge">💝 二〇二六丙午年母亲节贺卡</div>
+    <h1 class="hero-title">
+      <span class="char">祝</span><span class="char">最</span><span class="char">好</span><span class="char">的</span><span class="char">妈</span><span class="char">妈</span><br>
+      <span class="char">母</span><span class="char">亲</span><span class="char">节</span><span class="char">快</span><span class="char">乐</span>
+    </h1>
+    <p class="hero-subtitle">🌷 你是世界上最好的妈妈 🌷</p>
+    <p class="hero-author">您的儿子田奕扬制作</p>
+    <svg class="squiggle" viewBox="0 0 220 12">
+      <path d="M5,6 Q30,0 55,6 Q80,12 105,6 Q130,0 155,6 Q180,12 205,6 Q215,3 215,5" />
+    </svg>
+  </section>
+
+  <div class="doodle-divider">✿ ✿ ✿</div>
+
+  <!-- ====== MESSAGE ====== -->
+  <section class="message-section">
+    <div class="message-card">
+      <p class="message-text">
+        祝在晋城的<span class="highlight">妈妈</span>母亲节快乐！<br><br>
+        不知不觉我的本科生涯已经到尾声了，最近始终在忙两个毕设的相关内容，有时思绪常常会回到过去。初中时爸爸接我上下学，您在家为我准备一日三餐，作业很多，每天晚上熬熬熬，写完作业就该睡觉了，那时候早上起的不算很早睡的不算很晚。<br><br>
+        上了高中，情况大不相同了，每天需要大早上就起来，而您这三年也每天陪我早起，天不亮就出发，晚上10点多回到家，您经常为我加餐，虽然也没吃胖了我。<br><br>
+        中学时代正是有您和爸爸的陪伴，才让我了无后顾之忧，快快乐乐地上完了中学，考了个还不错的大学。在大学我极大开阔了眼界，我常常会思考上完大学，我最大的收获是什么？我想不是多学的那些知识，而是眼界的提升以及自学能力的强化，正是有您们的托举，我才能站在现在的平台去探索世界，并具备一定的解决问题的能力。<br><br>
+        不过这是一份母亲节贺卡，其他话语就放在最近准备要写的论文致谢里吧，总而言之，祝妈妈母亲节快乐<span class="hand-drawn-smile"><span class="face"><span class="eye left"></span><span class="eye right"></span><span class="mouth"></span></span></span>
+      </p>
+    </div>
+  </section>
+
+  <div class="doodle-divider">🌿 🌸 🌿</div>
+
+  <!-- ====== FLOWER GARDEN ====== -->
+  <section class="garden-section">
+    <h2 class="garden-title">🖍️ 请依次点击下方的花</h2>
+    <p class="garden-subtitle">从左到右，每朵花藏着一个字 💐</p>
+    <div class="flower-reveal-chars">
+      <span class="reveal-char" id="char1">母</span>
+      <span class="reveal-char" id="char2">亲</span>
+      <span class="reveal-char" id="char3">节</span>
+      <span class="reveal-char" id="char4">快</span>
+      <span class="reveal-char" id="char5">乐</span>
+    </div>
+    <div class="garden" id="flowerGarden">
+      <div class="flower-pot" data-index="0" onclick="clickFlower(0, this)">
+        <div class="bloom">
+          <div class="petals"></div>
+          <div class="bloom-center"></div>
+        </div>
+        <div class="stem">
+          <div class="leaf left"></div>
+          <div class="leaf right"></div>
+        </div>
+        <div class="pot"></div>
+      </div>
+      <div class="flower-pot" data-index="1" onclick="clickFlower(1, this)">
+        <div class="bloom">
+          <div class="petals"></div>
+          <div class="bloom-center"></div>
+        </div>
+        <div class="stem">
+          <div class="leaf left"></div>
+          <div class="leaf right"></div>
+        </div>
+        <div class="pot"></div>
+      </div>
+      <div class="flower-pot" data-index="2" onclick="clickFlower(2, this)">
+        <div class="bloom">
+          <div class="petals"></div>
+          <div class="bloom-center"></div>
+        </div>
+        <div class="stem">
+          <div class="leaf left"></div>
+          <div class="leaf right"></div>
+        </div>
+        <div class="pot"></div>
+      </div>
+      <div class="flower-pot" data-index="3" onclick="clickFlower(3, this)">
+        <div class="bloom">
+          <div class="petals"></div>
+          <div class="bloom-center"></div>
+        </div>
+        <div class="stem">
+          <div class="leaf left"></div>
+          <div class="leaf right"></div>
+        </div>
+        <div class="pot"></div>
+      </div>
+      <div class="flower-pot" data-index="4" onclick="clickFlower(4, this)">
+        <div class="bloom">
+          <div class="petals"></div>
+          <div class="bloom-center"></div>
+        </div>
+        <div class="stem">
+          <div class="leaf left"></div>
+          <div class="leaf right"></div>
+        </div>
+        <div class="pot"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="doodle-divider">💐 ✿ 💐</div>
+
+  <!-- ====== BLESSING CARD ====== -->
+  <section class="blessing-section">
+    <p class="blessing-hint">👇 戳戳下面的卡片试试~</p>
+    <div class="card-flip-container" id="blessingCard" onclick="flipCard()">
+      <div class="card-flipper" id="cardFlipper">
+        <div class="card-face card-front">
+          <span class="card-emoji">💌</span>
+          <span class="card-label">点 我 试 试</span>
+        </div>
+        <div class="card-face card-back">
+          <p class="blessing-text" id="blessingText"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="click-hint">💡 在页面上任意点击，会有小惊喜哦~</p>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <p class="love-line">
+      永远爱您的儿子——田奕扬 <span class="heart-beat">❤️</span>
+    </p>
+    <p class="parents-wish">也祝您和爸爸生活天天开心</p>
+    <p class="date">2026年5月10日 · 母亲节</p>
+  </footer>
+
+</div>
+
+<script>
+// ===== COVER: Open gift =====
+function openGift() {
+  const giftBox = document.getElementById('giftBox');
+  const overlay = document.getElementById('coverOverlay');
+  if (giftBox.classList.contains('opened')) return;
+
+  giftBox.classList.add('opened');
+
+  // Get gift box center position for particles
+  const rect = giftBox.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  // Burst paper flower particles
+  const burstEmojis = ['🌸', '🌺', '🌷', '🌼', '💮', '🌻', '💐', '💕', '✨', '💖', '🎀', '💝', '🌹', '🦋', '💗', '💌'];
+  for (let i = 0; i < 35; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 80 + Math.random() * 250;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance - 60;
+    const emoji = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+    burstParticle(cx, cy, emoji, dx, dy, 800 + Math.random() * 600);
+  }
+
+  // Hide cover after burst
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+  }, 500);
+
+  // Trigger hero animations fresh
+  setTimeout(() => {
+    document.querySelectorAll('.hero-title .char').forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = '';
+    });
+  }, 600);
+}
+
+function burstParticle(x, y, emoji, dx, dy, delay) {
+  setTimeout(() => {
+    const el = document.createElement('span');
+    el.className = 'particle-burst';
+    el.textContent = emoji;
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.setProperty('--bx', dx + 'px');
+    el.style.setProperty('--by', dy + 'px');
+    el.style.setProperty('--bx20', (dx * 0.2) + 'px');
+    el.style.setProperty('--by20', (dy * 0.2) + 'px');
+    el.style.setProperty('--br20', (Math.random() * 60 - 30) + 'deg');
+    el.style.setProperty('--br', (Math.random() * 180 - 90) + 'deg');
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }, delay);
+}
+
+// ===== FLOWER: Sequential click to reveal "母亲节快乐" =====
+const revealChars = ['母', '亲', '节', '快', '乐'];
+let nextFlowerIndex = 0;
+
+function clickFlower(index, el) {
+  if (index !== nextFlowerIndex) {
+    // Wrong order — gentle shake
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = 'shake 0.5s ease';
+    return;
+  }
+
+  // Correct flower clicked
+  el.classList.add('clicked');
+  const charEl = document.getElementById('char' + (index + 1));
+  charEl.classList.add('visible');
+
+  // Spawn particles around the flower
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 6; i++) {
+    const angle = (Math.PI * 2 * i) / 6;
+    spawnParticle(cx, cy, '✨', Math.cos(angle) * 40, Math.sin(angle) * 40 - 20);
+  }
+
+  nextFlowerIndex++;
+
+  // All 5 revealed
+  if (nextFlowerIndex === 5) {
+    setTimeout(() => {
+      const allChars = document.querySelectorAll('.reveal-char');
+      allChars.forEach((c, i) => {
+        setTimeout(() => {
+          c.style.color = '#FF6B8A';
+          c.style.transform = 'scale(1.2)';
+          setTimeout(() => { c.style.transform = 'scale(1)'; }, 300);
+        }, i * 100);
+      });
+
+      // Burst celebration
+      const garden = document.getElementById('flowerGarden');
+      const gRect = garden.getBoundingClientRect();
+      const gcx = gRect.left + gRect.width / 2;
+      const gcy = gRect.top + gRect.height / 2;
+      for (let i = 0; i < 20; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 60 + Math.random() * 120;
+        spawnParticle(gcx, gcy, ['🌸','💐','💕','✨','🎉'][i % 5],
+          Math.cos(angle) * dist, Math.sin(angle) * dist - 30);
+      }
+    }, 600);
+  }
+}
+
+// Add shake keyframe dynamically
+const shakeStyle = document.createElement('style');
+shakeStyle.textContent = `
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+`;
+document.head.appendChild(shakeStyle);
+
+// ===== Blessing messages =====
+const blessings = [
+  '妈妈，节日快乐！ 💕',
+];
+
+let cardFlipped = false;
+let currentBlessing = 0;
+
+function flipCard() {
+  const flipper = document.getElementById('cardFlipper');
+  const textEl = document.getElementById('blessingText');
+
+  if (!cardFlipped) {
+    textEl.textContent = blessings[Math.floor(Math.random() * blessings.length)];
+    flipper.classList.add('flipped');
+    cardFlipped = true;
+  } else {
+    flipper.classList.remove('flipped');
+    setTimeout(() => {
+      let next;
+      do { next = Math.floor(Math.random() * blessings.length); }
+      while (next === currentBlessing && blessings.length > 1);
+      currentBlessing = next;
+      textEl.textContent = blessings[currentBlessing];
+      flipper.classList.add('flipped');
+    }, 350);
+  }
+
+  const card = document.getElementById('blessingCard');
+  const rect = card.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 8; i++) {
+    const angle = (Math.PI * 2 * i) / 8;
+    spawnParticle(cx, cy, '✨', Math.cos(angle) * 50, Math.sin(angle) * 50);
+  }
+}
+
+// ===== Click-to-bloom particles =====
+const particles = ['🌸', '💕', '✨', '💖', '🌷', '🌼', '💗', '🌺', '💝', '⭐', '🌻', '🦋', '❤️', '💐'];
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.card-flip-container')) return;
+  if (e.target.closest('.flower-pot')) return;
+
+  const count = 5 + Math.floor(Math.random() * 7);
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 40 + Math.random() * 100;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance - 30;
+    const emoji = particles[Math.floor(Math.random() * particles.length)];
+    spawnParticle(e.clientX, e.clientY, emoji, dx, dy);
+  }
+
+  if (Math.random() < 0.15) showToast();
+});
+
+function spawnParticle(x, y, emoji, dx, dy) {
+  const el = document.createElement('span');
+  el.className = 'particle';
+  el.textContent = emoji;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.setProperty('--dx', dx + 'px');
+  el.style.setProperty('--dy', dy + 'px');
+  el.style.setProperty('--dx30', (dx * 0.3) + 'px');
+  el.style.setProperty('--dy30', (dy * 0.3) + 'px');
+  el.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+  el.style.setProperty('--rot-end', (Math.random() * 120 - 60) + 'deg');
+  document.body.appendChild(el);
+  el.addEventListener('animationend', () => el.remove());
+}
+
+// ===== Toast =====
+const toasts = [
+  '妈妈，我爱你！💕',
+  '你辛苦啦~ 🌷',
+  '今天要开心哦！✨',
+  '你是最棒的妈妈 💖',
+  '谢谢你的一切 🌸',
+];
+
+function showToast() {
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = toasts[Math.floor(Math.random() * toasts.length)];
+  document.body.appendChild(toast);
+  toast.addEventListener('animationend', () => toast.remove());
+}
+
+// ===== Initialize =====
+document.getElementById('blessingText').textContent =
+  blessings[Math.floor(Math.random() * blessings.length)];
+
+setTimeout(() => {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  for (let i = 0; i < 6; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h * 0.6;
+    const dx = (Math.random() - 0.5) * 80;
+    const dy = -40 - Math.random() * 60;
+    spawnParticle(x, y, ['✨','💕','🌸'][i % 3], dx, dy);
+  }
+}, 1200);
+</script>
+
+</body>
+</html>
